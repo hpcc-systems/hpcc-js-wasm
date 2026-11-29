@@ -1,0 +1,162 @@
+// WIT interface definition for wasm-tools-wasm.
+//
+// Inputs that are WebAssembly binaries also accept the WebAssembly text format,
+// exactly like the wasm-tools command line.  Errors are rendered as single
+// line messages (anyhow's `{:#}` chain).
+
+package wasm-tools:wasm@0.1.0;
+
+interface tools {
+    /// A set of textual WIT files, keyed by their (virtual) path.
+    ///
+    /// The files in the `main` directory form the main package, every other
+    /// directory (for example `deps/foo`) is a dependency package.
+    record wit-sources {
+        files: list<tuple<string, string>>,
+        /// Directory of the main package, "" (the default) is the root.
+        main: option<string>,
+        features: list<string>,
+        all-features: bool,
+    }
+
+    record print-options {
+        skeleton: bool,
+        name-unnamed: bool,
+        fold-instructions: bool,
+        print-offsets: bool,
+        print-operand-stack: bool,
+        /// Same syntax as `--features`, applied on top of "all".
+        features: option<string>,
+        indent-text: option<string>,
+    }
+
+    record adapter {
+        name: string,
+        wasm: list<u8>,
+    }
+
+    record new-options {
+        adapters: list<adapter>,
+        import-names: list<tuple<string, string>>,
+        validate: bool,
+        realloc-via-memory-grow: bool,
+        merge-imports-based-on-semver: bool,
+        emit-canonical-names: bool,
+        reject-legacy-names: bool,
+        debug-names: bool,
+        return-call-ref: bool,
+    }
+
+    /// Core module name mangling for generated dummy modules.
+    enum mangling {
+        standard32,
+        legacy,
+    }
+
+    enum dummy-abi {
+        sync,
+        async-callback,
+        async-stackful,
+    }
+
+    record dummy-options {
+        mangling: mangling,
+        abi: dummy-abi,
+    }
+
+    record embed-options {
+        /// WIT world to embed, see `wasm-tools component embed --world`.
+        %world: option<string>,
+        /// utf8 (default), utf16 or compact-utf16.
+        encoding: option<string>,
+        emit-canonical-names: bool,
+        /// Generate a placeholder module instead of reading `module`.
+        dummy: option<dummy-options>,
+        /// Return only the `component-type` custom section.
+        only-custom: bool,
+    }
+
+    /// Transformations that `wasm-tools component wit` applies before printing.
+    variant wit-transform {
+        importize(option<string>),
+        importize-world(tuple<string, option<string>>),
+        exportize(tuple<option<string>, list<string>>),
+        exportize-world(tuple<string, option<string>, list<string>>),
+        merge-world-imports-based-on-semver(string),
+        generate-nominal-type-ids(string),
+    }
+
+    record wit-options {
+        no-docs: bool,
+        emit-canonical-names: bool,
+        validate: bool,
+        transform: option<wit-transform>,
+    }
+
+    record compose-options {
+        skip-validation: bool,
+        disallow-imports: bool,
+        import-components: bool,
+    }
+
+    record definition {
+        name: string,
+        wasm: list<u8>,
+    }
+
+    /// The wasm-tools version these bindings were built with.
+    version: func() -> string;
+
+    /// `wasm-tools parse`: WebAssembly text to binary.
+    parse: func(text: string, path: option<string>) -> result<list<u8>, string>;
+
+    /// `wasm-tools print`: WebAssembly binary to text.
+    print: func(wasm: list<u8>, options: print-options) -> result<string, string>;
+
+    /// `wasm-tools validate`.
+    validate: func(wasm: list<u8>, features: option<string>, validate-custom: bool) -> result<_, string>;
+
+    /// Options for `wizer`, see https://github.com/bytecodealliance/wizer.
+    record wizer-options {
+        /// Export to run for initialization, `wizer.initialize` if unset.
+        init-func: option<string>,
+        /// `dst=src` export renames.
+        renames: list<string>,
+        allow-wasi: bool,
+        inherit-stdio: bool,
+        inherit-env: bool,
+        keep-init-func: bool,
+        wasm-multi-memory: bool,
+        wasm-multi-value: bool,
+        wasm-bulk-memory: bool,
+        wasm-simd: bool,
+        wasm-reference-types: bool,
+    }
+
+    /// `wizer`: run the module's initializer and snapshot the result.
+    wizer: func(wasm: list<u8>, options: wizer-options) -> result<list<u8>, string>;
+
+    /// `wasm-tools strip`.
+    strip: func(wasm: list<u8>, all: bool, delete: list<string>) -> result<list<u8>, string>;
+
+    /// `wasm-tools component new`.
+    component-new: func(wasm: list<u8>, options: new-options) -> result<list<u8>, string>;
+
+    /// `wasm-tools component embed`.
+    component-embed: func(sources: wit-sources, wasm: option<list<u8>>, options: embed-options) -> result<list<u8>, string>;
+
+    /// `wasm-tools component wit` printing WIT text from WIT sources, a
+    /// component or a core module with embedded `component-type` metadata.
+    component-wit: func(sources: option<wit-sources>, wasm: option<list<u8>>, options: wit-options) -> result<string, string>;
+
+    /// `wasm-tools component wit --wasm`: encode a WIT package (or decode and
+    /// re-encode a component) as a binary WIT package.
+    component-wit-encode: func(sources: option<wit-sources>, wasm: option<list<u8>>, options: wit-options) -> result<list<u8>, string>;
+
+    /// `wasm-tools compose` (the definitions based subset).
+    compose: func(root: list<u8>, definitions: list<definition>, options: compose-options) -> result<list<u8>, string>;
+}
+
+world wasm-tools-wasm {
+    export tools;
+}

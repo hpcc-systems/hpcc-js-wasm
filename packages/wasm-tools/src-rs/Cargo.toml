@@ -1,0 +1,30 @@
+[package]
+name = "wasm-tools-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "WebAssembly component wrapper for wasm-tools"
+license = "Apache-2.0 WITH LLVM-exception"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = { version = "0.63", default-features = false, features = ["macros", "realloc"] }
+wasmparser = { version = "0.263", features = ["component-model"] }
+wasm-encoder = "0.263"
+wasmprinter = "0.263"
+wat = "1.263"
+wit-parser = "0.263"
+wit-component = { version = "0.263", features = ["dummy-module"] }
+wasm-compose = "0.263"
+anyhow = "1.0.105"
+bitflags = "2"
+regex-lite = "0.1"
+wasmi = { version = "2", default-features = false, features = ["std", "simd", "validate", "portable-dispatch"] }
+log = "0.4"
+
+[build-dependencies]
+toml = "1.2.3"
+
+[profile.release]
+opt-level = "s"
