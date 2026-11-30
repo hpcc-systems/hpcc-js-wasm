@@ -20,6 +20,14 @@ Built with:
 - [emsdk](https://github.com/emscripten-core/emsdk) - v7.0.1
 - [vcpkg](https://github.com/microsoft/vcpkg) - 2026.10.16
 
+## CI dependency caching
+
+The build workflows use GitHub Actions to cache vcpkg binary archives in `build/vcpkg_binary_cache`, without NuGet or Mono. Cache keys include the runner OS/architecture, checked-out vcpkg commit, and a hash of `vcpkg.json`, `vcpkg-overlays/**`, and `scripts/cpp-install-emsdk.sh`.
+
+Only exact keys are restored. Dependency or toolchain changes start a fresh cache rather than accumulating obsolete archives; GitHub evicts older snapshots according to its cache retention and storage limits. vcpkg restores the installed packages, including their license metadata, from matching ABI archives.
+
+With `CI=true`, the WASM triplet builds only release dependency libraries. Local builds retain both Debug and Release libraries. The CI flag is tracked in vcpkg's ABI hash to keep these modes separate.
+
 ## Homepage and Documents
 
 - [Homepage](https://hpcc-systems.github.io/hpcc-js-wasm/)

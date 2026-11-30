@@ -203,14 +203,18 @@ vcpkg_cmake_configure(
 
 vcpkg_cmake_install()
 
-file(INSTALL
-    "${CURRENT_BUILDTREES_DIR}/${TARGET_TRIPLET}-rel/common/libllama-common-base.a"
-    DESTINATION "${CURRENT_PACKAGES_DIR}/lib"
-)
-file(INSTALL
-    "${CURRENT_BUILDTREES_DIR}/${TARGET_TRIPLET}-dbg/common/libllama-common-base.a"
-    DESTINATION "${CURRENT_PACKAGES_DIR}/debug/lib"
-)
+if(NOT DEFINED VCPKG_BUILD_TYPE OR VCPKG_BUILD_TYPE STREQUAL "release")
+    file(INSTALL
+        "${CURRENT_BUILDTREES_DIR}/${TARGET_TRIPLET}-rel/common/libllama-common-base.a"
+        DESTINATION "${CURRENT_PACKAGES_DIR}/lib"
+    )
+endif()
+if(NOT DEFINED VCPKG_BUILD_TYPE OR VCPKG_BUILD_TYPE STREQUAL "debug")
+    file(INSTALL
+        "${CURRENT_BUILDTREES_DIR}/${TARGET_TRIPLET}-dbg/common/libllama-common-base.a"
+        DESTINATION "${CURRENT_PACKAGES_DIR}/debug/lib"
+    )
+endif()
 
 file(GLOB COMMON_HEADERS "${SOURCE_PATH}/common/*.h")
 file(INSTALL ${COMMON_HEADERS} DESTINATION "${CURRENT_PACKAGES_DIR}/include/llama-cpp/common")
