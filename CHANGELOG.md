@@ -8,6 +8,22 @@ _This changelog is now a summary of all changes across all packages in the mono 
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.23.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-root-v4.22.0...wasm-root-v4.23.0) (2026-11-30)
+
+
+### Features
+
+* enhance coverage reporting and CI workflows ([7718aa7](https://github.com/hpcc-systems/hpcc-js-wasm/commit/7718aa721ddeddf9f780616c84d0e773d116c965))
+* implement README version checks in tests ([44a272e](https://github.com/hpcc-systems/hpcc-js-wasm/commit/44a272e91a7c9fd9a64a4ae4c519dc3ee0ef26b5))
+
+
+### Bug Fixes
+
+* add third party attributions ([8a11237](https://github.com/hpcc-systems/hpcc-js-wasm/commit/8a11237c73b32625f917c2bbf91d819c7e29c53f)), closes [#438](https://github.com/hpcc-systems/hpcc-js-wasm/issues/438)
+* add trust system certificates step for mono in CI workflows ([09e188b](https://github.com/hpcc-systems/hpcc-js-wasm/commit/09e188b19be0a1c9e368aa9860360681394437b8))
+* bump versions (security) ([db04437](https://github.com/hpcc-systems/hpcc-js-wasm/commit/db044378acf422e2301152be2651fe8f1a4fafa9))
+* hook graphviz text measurement to a JS implementation ([#435](https://github.com/hpcc-systems/hpcc-js-wasm/issues/435)) ([9c8eb0e](https://github.com/hpcc-systems/hpcc-js-wasm/commit/9c8eb0e51fa9ab960cb73ab6f960187f03d2d436)), closes [#434](https://github.com/hpcc-systems/hpcc-js-wasm/issues/434)
+
 ## [4.22.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-root-v4.21.0...wasm-root-v4.22.0) (2026-11-01)
 
 

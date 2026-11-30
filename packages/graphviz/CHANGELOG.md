@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.32.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-v1.31.0...wasm-graphviz-v1.32.0) (2026-11-30)
+
+
+### Features
+
+* enhance coverage reporting and CI workflows ([7718aa7](https://github.com/hpcc-systems/hpcc-js-wasm/commit/7718aa721ddeddf9f780616c84d0e773d116c965))
+* implement README version checks in tests ([44a272e](https://github.com/hpcc-systems/hpcc-js-wasm/commit/44a272e91a7c9fd9a64a4ae4c519dc3ee0ef26b5))
+
+
+### Bug Fixes
+
+* add third party attributions ([8a11237](https://github.com/hpcc-systems/hpcc-js-wasm/commit/8a11237c73b32625f917c2bbf91d819c7e29c53f)), closes [#438](https://github.com/hpcc-systems/hpcc-js-wasm/issues/438)
+* hook graphviz text measurement to a JS implementation ([#435](https://github.com/hpcc-systems/hpcc-js-wasm/issues/435)) ([9c8eb0e](https://github.com/hpcc-systems/hpcc-js-wasm/commit/9c8eb0e51fa9ab960cb73ab6f960187f03d2d436)), closes [#434](https://github.com/hpcc-systems/hpcc-js-wasm/issues/434)
+
 ## [1.31.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-v1.30.0...wasm-graphviz-v1.31.0) (2026-11-01)
 
 
