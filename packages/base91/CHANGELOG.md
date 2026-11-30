@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.19.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-base91-v1.18.0...wasm-base91-v1.19.0) (2026-11-30)
+
+
+### Features
+
+* implement README version checks in tests ([44a272e](https://github.com/hpcc-systems/hpcc-js-wasm/commit/44a272e91a7c9fd9a64a4ae4c519dc3ee0ef26b5))
+
+
+### Bug Fixes
+
+* add third party attributions ([8a11237](https://github.com/hpcc-systems/hpcc-js-wasm/commit/8a11237c73b32625f917c2bbf91d819c7e29c53f)), closes [#438](https://github.com/hpcc-systems/hpcc-js-wasm/issues/438)
+
 ## [1.18.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-base91-v1.17.0...wasm-base91-v1.18.0) (2026-11-01)
 
 
