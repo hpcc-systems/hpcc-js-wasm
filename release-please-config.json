@@ -11,6 +11,8 @@
         "packages/llama": {},
         "packages/llama-cli": {},
         "packages/nam-core": {},
+        "packages/wasm-tools": {},
+        "packages/wit-bindgen": {},
         "packages/zstd": {},
         "packages/wasm": {}
     },
