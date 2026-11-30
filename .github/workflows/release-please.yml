@@ -17,7 +17,8 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # Mono's cert-sync is absent from Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - name: Initialize Release Please
         if: github.ref == 'refs/heads/main'
@@ -46,7 +47,12 @@ jobs:
           sudo apt-get install -y git cmake ninja-build wget zip
           sudo apt-get install -y gcc-multilib g++-multilib pkg-config autoconf libtool
           sudo apt-get install -y python3 python3-pip
-          sudo apt-get install -y mono-complete
+          sudo apt-get install -y mono-complete ca-certificates-mono
+
+      - name: Trust system certificates in mono
+        run: |
+          sudo update-ca-certificates
+          sudo /usr/bin/cert-sync /etc/ssl/certs/ca-certificates.crt
 
       - name: Export GitHub Actions cache environment variables
         uses: actions/github-script@v9.0.0
