@@ -42,6 +42,8 @@ types/
 
 __screenshots__/
 packages/*/.vitest-attachments
+/packages/*/LICENSE
+/packages/*/THIRD-PARTY-NOTICES.txt
 .coveralls.yml
 *.tsbuildinfo
 

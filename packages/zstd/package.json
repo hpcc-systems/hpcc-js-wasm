@@ -15,12 +15,15 @@
     "access": "public"
   },
   "files": [
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.txt",
     "dist/**/*",
     "src/**/*",
     "types/**/*"
   ],
   "scripts": {
-    "clean": "rimraf coverage dist dist-test types .nyc_output",
+    "clean": "rimraf coverage dist dist-test types .nyc_output LICENSE THIRD-PARTY-NOTICES.txt",
+    "prepack": "node ../../scripts/prepare-package-licenses.mjs",
     "build-cpp": "cmake --build ../../build --target zstdlib",
     "build-cpp-watch": "chokidar 'src-cpp/**.*' -c 'npm run build-cpp'",
     "gen-types": "tsc --project tsconfig.json --emitDeclarationOnly",

@@ -15,12 +15,15 @@
     "access": "public"
   },
   "files": [
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.txt",
     "dist/**/*",
     "src/**/*",
     "types/**/*"
   ],
   "scripts": {
-    "clean": "rimraf coverage dist dist-test types .nyc_output",
+    "clean": "rimraf coverage dist dist-test types .nyc_output LICENSE THIRD-PARTY-NOTICES.txt",
+    "prepack": "node ../../scripts/prepare-package-licenses.mjs",
     "gen-types": "tsc --project tsconfig.json --emitDeclarationOnly",
     "gen-types-watch": "npm run gen-types -- --watch",
     "bundle": "node esbuild.js",

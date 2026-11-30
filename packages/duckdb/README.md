@@ -681,4 +681,6 @@ This package includes full TypeScript type definitions for type-safe development
 
 ## License
 
-See the root package for license information.
+The published package includes its Apache-2.0 license and a
+`THIRD-PARTY-NOTICES.txt` file with licenses for DuckDB and its bundled
+dependencies.
