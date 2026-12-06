@@ -8,6 +8,14 @@ _This changelog is now a summary of all changes across all packages in the mono 
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.23.1](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-root-v4.23.0...wasm-root-v4.23.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* bump versions (security) ([ee9dd57](https://github.com/hpcc-systems/hpcc-js-wasm/commit/ee9dd57e50db676da762ae2faefe1737faa3d062))
+* bump versions (security) ([#436](https://github.com/hpcc-systems/hpcc-js-wasm/issues/436)) ([f1c08de](https://github.com/hpcc-systems/hpcc-js-wasm/commit/f1c08de6991af23819c255624d9fb46bff3f14ae))
+
 ## [4.23.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-root-v4.22.0...wasm-root-v4.23.0) (2026-11-30)
 
 

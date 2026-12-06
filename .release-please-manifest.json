@@ -1,5 +1,5 @@
 {
-    ".": "4.23.0",
+    ".": "4.23.1",
     "packages/base91": "1.19.0",
     "packages/duckdb": "1.23.0",
     "packages/expat": "1.19.0",
