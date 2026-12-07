@@ -8,6 +8,13 @@ _This changelog is now a summary of all changes across all packages in the mono 
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.23.2](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-root-v4.23.1...wasm-root-v4.23.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* update release date in .release-please-touch for graphviz package ([0212177](https://github.com/hpcc-systems/hpcc-js-wasm/commit/0212177b8aba93f845769e941cb81b0018573670))
+
 ## [4.23.1](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-root-v4.23.0...wasm-root-v4.23.1) (2026-12-06)
 
 

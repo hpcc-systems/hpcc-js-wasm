@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.12.1](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-cli-v1.12.0...wasm-graphviz-cli-v1.12.1) (2026-12-07)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @hpcc-js/wasm-graphviz bumped from 1.32.0 to 1.32.1
+
 ## [1.12.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-cli-v1.11.5...wasm-graphviz-cli-v1.12.0) (2026-11-30)
 
 
