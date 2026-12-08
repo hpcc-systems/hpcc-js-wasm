@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-llama-v1.9.0...wasm-llama-v1.9.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* manually bump versions for full release ([ddf0709](https://github.com/hpcc-systems/hpcc-js-wasm/commit/ddf0709b82409d3be932fe3b5d166fb462c43f8f))
+
 ## [1.9.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-llama-v1.8.0...wasm-llama-v1.9.0) (2026-11-30)
 
 
