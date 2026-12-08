@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.32.1](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-v1.32.0...wasm-graphviz-v1.32.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* update release date in .release-please-touch for graphviz package ([0212177](https://github.com/hpcc-systems/hpcc-js-wasm/commit/0212177b8aba93f845769e941cb81b0018573670))
+
 ## [1.32.0](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-v1.31.0...wasm-graphviz-v1.32.0) (2026-11-30)
 
 
