@@ -304,7 +304,7 @@ digraph {
         expect(out2).to.not.be.empty;
         expect(out1).to.equal(out2);
     });
-}, 15000);
+});
 
 describe("bad dot", function () {
     it("blank", async function () {
