@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.2](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-cli-v1.12.1...wasm-graphviz-cli-v1.12.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* bump versions (security) ([8b9600f](https://github.com/hpcc-systems/hpcc-js-wasm/commit/8b9600ff885f9bdbe1affc1bdaaf0731b036a426))
+
 ## [1.12.1](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-cli-v1.12.0...wasm-graphviz-cli-v1.12.1) (2026-12-08)
 
 

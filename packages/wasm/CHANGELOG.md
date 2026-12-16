@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.38.2](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-v2.38.1...wasm-v2.38.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* bump versions (security) ([8b9600f](https://github.com/hpcc-systems/hpcc-js-wasm/commit/8b9600ff885f9bdbe1affc1bdaaf0731b036a426))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @hpcc-js/wasm-graphviz-cli bumped from ^1.12.1 to ^1.12.2
+
 ## [2.38.1](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-v2.38.0...wasm-v2.38.1) (2026-12-08)
 
 

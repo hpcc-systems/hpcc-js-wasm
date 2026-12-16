@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-nam-core-v1.5.1...wasm-nam-core-v1.5.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* bump versions (security) ([8b9600f](https://github.com/hpcc-systems/hpcc-js-wasm/commit/8b9600ff885f9bdbe1affc1bdaaf0731b036a426))
+
 ## [1.5.1](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-nam-core-v1.5.0...wasm-nam-core-v1.5.1) (2026-12-08)
 
 

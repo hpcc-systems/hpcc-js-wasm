@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.2](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-llama-cli-v1.5.1...wasm-llama-cli-v1.5.2) (2026-12-16)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @hpcc-js/wasm-llama bumped from 1.9.1 to 1.9.2
+
 ## [1.5.1](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-llama-cli-v1.5.0...wasm-llama-cli-v1.5.1) (2026-12-08)
 
 
