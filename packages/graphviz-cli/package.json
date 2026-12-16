@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "@hpcc-js/wasm-graphviz": "1.32.1",
-    "yargs": "18.2.0"
+    "yargs": "18.2.1"
   },
   "devDependencies": {},
   "keywords": [

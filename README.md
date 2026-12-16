@@ -9,15 +9,15 @@ This repository contains a collection of useful c++ libraries compiled to WASM f
 - [base91](https://base91.sourceforge.net/) - v0.6.0
 - [duckdb](https://github.com/duckdb/duckdb) - v2.0.1
 - [expat](https://libexpat.github.io/) - v2.9.0
-- [graphviz](https://www.graphviz.org/) - v16.1.2
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) - v1.0.0
-- [NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore) - v0.6.0
+- [graphviz](https://www.graphviz.org/) - v16.1.3
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) - v1.1.1
+- [NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore) - v0.6.2
 - [zstd](https://github.com/facebook/zstd) - v1.5.7
 - ...more to follow...
 
 Built with:
 
-- [emsdk](https://github.com/emscripten-core/emsdk) - v7.0.1
+- [emsdk](https://github.com/emscripten-core/emsdk) - v7.0.5
 - [vcpkg](https://github.com/microsoft/vcpkg) - 2026.10.16
 
 ## CI dependency caching

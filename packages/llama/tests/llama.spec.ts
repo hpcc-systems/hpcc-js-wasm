@@ -55,7 +55,7 @@ describe("llama", () => {
         {
             using llama = await Llama.load();
             disposed = llama;
-            expect(llama.version()).to.equal("1.0.0");      // Update README.md to reflect the new version
+            expectReadmeVersion("llama.cpp", llama.version());
         }
         const reloaded = await Llama.load();
         expect(reloaded).to.not.equal(disposed);

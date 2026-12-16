@@ -26,12 +26,12 @@
         "@hpcc-js/wasm-graphviz": "file:../../packages/graphviz",
         "@hpcc-js/wasm-llama": "file:../../packages/llama",
         "@hpcc-js/wasm-zstd": "file:../../packages/zstd",
-        "@rollup/plugin-node-resolve": "16.0.3",
-        "@rollup/plugin-commonjs": "29.0.3",
+        "@rollup/plugin-node-resolve": "16.1.0",
+        "@rollup/plugin-commonjs": "29.1.2",
         "deepmerge": "4.3.1",
         "is-module": "1.0.0",
-        "rollup": "4.69.3",
+        "rollup": "4.71.1",
         "webpack": "5.113.0",
-        "webpack-cli": "7.3.1"
+        "webpack-cli": "7.3.3"
     }
 }

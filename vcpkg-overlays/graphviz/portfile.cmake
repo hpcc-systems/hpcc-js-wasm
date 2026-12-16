@@ -3,7 +3,7 @@ vcpkg_from_gitlab(
   OUT_SOURCE_PATH SOURCE_PATH
   REPO graphviz/graphviz
   REF "${VERSION}"
-  SHA512 3793e8f2a942ad5d19b16184a08fa2de6cd9092ff160879d53f847b75811ec3beaa956603bf6f7eb22c4476e0dedb4ec739855c6c6b2cbc446d4c01a1cd6f9ac
+  SHA512 de46211c174359f1ccf94ad6b6e20fdc37ea76e52a5246921ed3c2fd08ada17e7c12186081b618a16c3dc8dac868e6d18dd4080bb4c7d7dfae6fb5aea8862666
   HEAD_REF main
   PATCHES host-text-measurement.patch
 )

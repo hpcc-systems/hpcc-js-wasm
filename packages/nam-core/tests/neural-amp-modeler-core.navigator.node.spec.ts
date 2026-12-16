@@ -2,6 +2,7 @@ import { Worker } from "node:worker_threads";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
+import { expectReadmeVersion } from "../../util/tests/readme-version.ts";
 
 describe("nam core without optional browser globals", () => {
     it("loads and reports its version", async () => {
@@ -27,6 +28,6 @@ describe("nam core without optional browser globals", () => {
         });
 
         expect(result.globalsAbsent).toBe(true);
-        expect(result.version).toBe("0.6.0");
+        expectReadmeVersion("NeuralAmpModelerCore", result.version);
     }, 60_000);
 });

@@ -82,7 +82,7 @@
     "update-major": "npx -y npm-check-updates -u"
   },
   "dependencies": {
-    "yargs": "18.2.0"
+    "yargs": "18.2.1"
   },
   "devDependencies": {
     "@hpcc-js/esbuild-plugins": "1.13.2",

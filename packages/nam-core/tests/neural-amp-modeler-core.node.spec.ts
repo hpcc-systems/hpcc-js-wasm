@@ -141,7 +141,7 @@ describe("nam-core", function () {
         {
             using nam = await NeuralAmpModelerCore.load();
             disposed = nam;
-            expect(nam.version()).to.equal("0.6.0");
+            expectReadmeVersion("NeuralAmpModelerCore", nam.version());
         }
         const reloaded = await NeuralAmpModelerCore.load();
         expect(reloaded).to.not.equal(disposed);
