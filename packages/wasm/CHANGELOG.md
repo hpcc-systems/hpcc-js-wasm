@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.38.3](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-v2.38.2...wasm-v2.38.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* bump versions (security) ([d01d65c](https://github.com/hpcc-systems/hpcc-js-wasm/commit/d01d65cc0666f7624aca07d8299af2fab89a5546))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @hpcc-js/wasm-base91 bumped from ^1.19.1 to ^1.19.2
+    * @hpcc-js/wasm-duckdb bumped from ^1.23.1 to ^1.23.2
+    * @hpcc-js/wasm-expat bumped from ^1.19.1 to ^1.19.2
+    * @hpcc-js/wasm-graphviz bumped from ^1.32.1 to ^1.32.2
+    * @hpcc-js/wasm-graphviz-cli bumped from ^1.12.2 to ^1.12.3
+    * @hpcc-js/wasm-zstd bumped from ^1.19.1 to ^1.19.2
+
 ## [2.38.2](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-v2.38.1...wasm-v2.38.2) (2026-12-16)
 
 

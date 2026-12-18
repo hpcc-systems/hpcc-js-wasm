@@ -1,13 +1,13 @@
 {
-    ".": "4.23.3",
-    "packages/base91": "1.19.1",
-    "packages/duckdb": "1.23.1",
-    "packages/expat": "1.19.1",
-    "packages/graphviz": "1.32.1",
-    "packages/graphviz-cli": "1.12.2",
-    "packages/llama": "1.9.2",
-    "packages/llama-cli": "1.5.2",
-    "packages/nam-core": "1.5.2",
-    "packages/zstd": "1.19.1",
-    "packages/wasm": "2.38.2"
+    ".": "4.23.4",
+    "packages/base91": "1.19.2",
+    "packages/duckdb": "1.23.2",
+    "packages/expat": "1.19.2",
+    "packages/graphviz": "1.32.2",
+    "packages/graphviz-cli": "1.12.3",
+    "packages/llama": "1.9.3",
+    "packages/llama-cli": "1.5.3",
+    "packages/nam-core": "1.5.3",
+    "packages/zstd": "1.19.2",
+    "packages/wasm": "2.38.3"
 }
