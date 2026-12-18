@@ -95,7 +95,7 @@
     "@types/emscripten": "1.41.6",
     "@types/node": "26.6.12",
     "@types/yargs": "17.0.35",
-    "@typescript/native": "npm:typescript@7.0.2",
+    "@typescript/native": "npm:typescript@7.1.2",
     "@typescript-eslint/parser": "8.76.0",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-istanbul": "5.1.2",
@@ -105,8 +105,8 @@
     "globals": "17.15.0",
     "lerna": "10.1.3",
     "npm-run-all": "4.1.5",
-    "playwright": "1.66.0",
-    "release-please": "17.12.1",
+    "playwright": "1.66.1",
+    "release-please": "17.13.1",
     "rimraf": "6.1.5",
     "run-script-os": "1.1.6",
     "tslib": "2.9.1",
@@ -116,17 +116,20 @@
     "typescript-eslint": "8.76.0",
     "vitepress": "1.6.4",
     "vitest": "5.1.2",
-    "glob": "15.0.5",
-    "minimatch": "11.0.13",
+    "glob": "15.0.8",
+    "minimatch": "11.0.18",
     "undici": "8.14.1",
     "vite": "8.4.4"
   },
   "overrides": {
-    "glob": "15.0.5",
-    "minimatch": "11.0.13",
+    "glob": "15.0.8",
+    "lerna": {
+      "semver": "7.8.6"
+    },
+    "minimatch": "11.0.18",
     "tar": "8.0.5",
     "typedoc": {
-      "minimatch": "10.2.5"
+      "minimatch": "10.2.6"
     },
     "undici": "8.14.1",
     "vite": "8.4.4"

@@ -140,21 +140,16 @@ namespace embedding
         return lines;
     }
 
-    static void batch_add_seq(llama_batch &batch, const std::vector<int32_t> &tokens, llama_seq_id seq_id)
+    static void batch_add_seq(common_batch &batch, const std::vector<int32_t> &tokens, llama_seq_id seq_id)
     {
         size_t n_tokens = tokens.size();
         for (size_t i = 0; i < n_tokens; i++)
         {
-            const int32_t idx = batch.n_tokens++;
-            batch.token[idx] = tokens[i];
-            batch.pos[idx] = static_cast<llama_pos>(i);
-            batch.n_seq_id[idx] = 1;
-            batch.seq_id[idx][0] = seq_id;
-            batch.logits[idx] = 1;
+            batch.add(tokens[i], static_cast<llama_pos>(i), seq_id, true);
         }
     }
 
-    static void batch_decode(llama_context *ctx, llama_batch &batch, float *output, int n_seq, int n_embd, int embd_norm)
+    static void batch_decode(llama_context *ctx, common_batch &batch, float *output, int n_seq, int n_embd, int embd_norm)
     {
         const enum llama_pooling_type pooling_type = llama_pooling_type(ctx);
         const struct llama_model *model = llama_get_model(ctx);
@@ -163,20 +158,20 @@ namespace embedding
         llama_memory_clear(llama_get_memory(ctx), /*data*/ true);
 
         // run model
-        fprintf(stderr, "%s: n_tokens = %d, n_seq = %d\n", __func__, batch.n_tokens, n_seq);
+        fprintf(stderr, "%s: n_tokens = %d, n_seq = %d\n", __func__, batch.size(), n_seq);
         if (llama_model_has_encoder(model) && !llama_model_has_decoder(model))
         {
             // encoder-only model
             try
             {
-                if (llama_encode(ctx, batch) < 0)
+                if (llama_process(ctx, LLAMA_PROCESS_TYPE_ENCODE, batch.get()) < 0)
                 {
                     fprintf(stderr, "%s : failed to encode\n", __func__);
                 }
             }
             catch (const std::exception &e)
             {
-                throw std::runtime_error(std::string("batch_decode/llama_encode: ") + e.what());
+                throw std::runtime_error(std::string("batch_decode/llama_process encode: ") + e.what());
             }
         }
         else if (!llama_model_has_encoder(model) && llama_model_has_decoder(model))
@@ -184,20 +179,20 @@ namespace embedding
             // decoder-only model
             try
             {
-                if (llama_decode(ctx, batch) < 0)
+                if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get()) < 0)
                 {
                     fprintf(stderr, "%s : failed to decode\n", __func__);
                 }
             }
             catch (const std::exception &e)
             {
-                throw std::runtime_error(std::string("batch_decode/llama_decode: ") + e.what());
+                throw std::runtime_error(std::string("batch_decode/llama_process decode: ") + e.what());
             }
         }
 
-        for (int i = 0; i < batch.n_tokens; i++)
+        for (int i = 0; i < batch.size(); i++)
         {
-            if (!batch.logits[i])
+            if (!batch.tokens[i].output)
             {
                 continue;
             }
@@ -215,8 +210,8 @@ namespace embedding
             else
             {
                 // try to get sequence embeddings - supported only when pooling_type is not NONE
-                embd = llama_get_embeddings_seq(ctx, batch.seq_id[i][0]);
-                embd_pos = batch.seq_id[i][0];
+                embd = llama_get_embeddings_seq(ctx, batch.tokens[i].seq_id);
+                embd_pos = batch.tokens[i].seq_id;
                 GGML_ASSERT(embd != NULL && "failed to get sequence embeddings");
             }
 
@@ -367,7 +362,7 @@ namespace embedding
 
         // initialize batch
         const int n_prompts = prompts.size();
-        struct llama_batch batch = llama_batch_init(n_batch, 0, 1);
+        common_batch batch(ctx);
 
         // count number of embeddings
         int n_embd_count = 0;
@@ -399,13 +394,13 @@ namespace embedding
             const uint64_t n_toks = inp.size();
 
             // encode if at capacity
-            if (batch.n_tokens + n_toks > n_batch)
+            if (batch.size() + n_toks > n_batch || s == static_cast<int>(llama_n_seq_max(ctx)))
             {
                 float *out = emb + e * n_embd;
                 batch_decode(ctx, batch, out, s, n_embd, params.embd_normalize);
-                e += pooling_type == LLAMA_POOLING_TYPE_NONE ? batch.n_tokens : s;
+                e += pooling_type == LLAMA_POOLING_TYPE_NONE ? batch.size() : s;
                 s = 0;
-                batch.n_tokens = 0;
+                batch.clear();
             }
 
             // add to batch
@@ -554,10 +549,7 @@ namespace embedding
                 fprintf(stdout, "\n}\n");
         }
 
-        // clean up
-        llama_batch_free(batch);
-
-        // common_init_result's unique_ptrs handle cleanup automatically
+        // common_batch and common_init_result handle cleanup automatically
         llama_backend_free();
 
         return 0;

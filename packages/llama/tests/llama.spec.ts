@@ -189,5 +189,11 @@ describe("llama", () => {
         expect(embeddings3[0].length).to.be.greaterThan(0);
         expect(embeddings3[0][0]).to.be.a("number");
         expect(embeddings).to.deep.equal(embeddings3);
+
+        const batchedEmbeddings = llama.embedding("Hello and Welcome!\nHello and Welcome!", new Uint8Array(data));
+        expect(batchedEmbeddings).to.have.length(2);
+        for (const embedding of batchedEmbeddings) {
+            expect(embedding).to.deep.equal(embeddings[0]);
+        }
     });
 }, 180000);

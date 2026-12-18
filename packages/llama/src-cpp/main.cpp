@@ -811,7 +811,8 @@ namespace main
             int enc_input_size = embd_inp.size();
             llama_token *enc_input_buf = embd_inp.data();
 
-            if (llama_encode(ctx, llama_batch_get_one(enc_input_buf, enc_input_size)))
+            auto batch = common_batch_get_one(ctx, enc_input_buf, enc_input_size);
+            if (llama_process(ctx, LLAMA_PROCESS_TYPE_ENCODE, batch.get()))
             {
                 LOG_TEE("%s : failed to eval\n", __func__);
                 return 1;
@@ -944,7 +945,8 @@ namespace main
 
                     LOG("eval: %s\n", tokens_to_log(ctx, embd).c_str());
 
-                    if (llama_decode(ctx, llama_batch_get_one(&embd[i], n_eval)))
+                    auto batch = common_batch_get_one(ctx, &embd[i], n_eval);
+                    if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get()))
                     {
                         LOG_TEE("%s : failed to eval\n", __func__);
                         return 1;
