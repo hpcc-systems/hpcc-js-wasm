@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.38.4](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-v2.38.3...wasm-v2.38.4) (2026-12-30)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @hpcc-js/wasm-graphviz bumped from ^1.32.2 to ^1.32.3
+    * @hpcc-js/wasm-graphviz-cli bumped from ^1.12.3 to ^1.12.4
+
 ## [2.38.3](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-v2.38.2...wasm-v2.38.3) (2026-12-18)
 
 
