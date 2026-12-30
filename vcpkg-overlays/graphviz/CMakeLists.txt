@@ -212,7 +212,7 @@ if(NOT WITH_EXPAT STREQUAL "OFF")
   endif()
 endif()
 
-find_package(GTS)
+find_package(GTS REQUIRED)
 
 if(NOT WITH_SMYRNA STREQUAL "OFF")
   find_package(Freetype)

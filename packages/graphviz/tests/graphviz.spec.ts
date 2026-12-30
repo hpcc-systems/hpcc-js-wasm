@@ -141,6 +141,36 @@ describe("graphviz", function () {
         expect(svg).to.not.be.empty;
     });
 
+    it("sfdp applies prism overlap removal (GH-446)", async function () {
+        const n = 400;
+        let edges = "";
+        for (let i = 0; i < n; i++) {
+            edges += `${i} -> ${(i * 7 + 1) % n}; ${i} -> ${(i * 3 + 2) % n};\n`;
+        }
+
+        const svgDimensions = async (overlap: string): Promise<string> => {
+            Graphviz.unload();
+            try {
+                const graphviz = await Graphviz.load();
+                const svg = graphviz.sfdp(`digraph { overlap=${overlap};\n${edges}}`);
+                const match = svg.match(/<svg[^>]*\bwidth="(\S+)"\s+height="(\S+)"/);
+                if (!match) {
+                    throw new Error(`Could not read SVG dimensions for overlap=${overlap}`);
+                }
+                return `${match[1]} ${match[2]}`;
+            } finally {
+                Graphviz.unload();
+            }
+        };
+
+        const prismDimensions = await svgDimensions("prism");
+        const falseDimensions = await svgDimensions("false");
+        const voronoiDimensions = await svgDimensions("voronoi");
+
+        expect(falseDimensions).to.equal(prismDimensions);
+        expect(prismDimensions).to.not.equal(voronoiDimensions);
+    });
+
     it("neato", async function () {
         const graphviz = await Graphviz.load();
         let svg = graphviz.neato(dot);

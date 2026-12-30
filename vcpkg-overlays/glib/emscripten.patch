@@ -1,0 +1,137 @@
+diff --git a/gio/meson.build b/gio/meson.build
+--- a/gio/meson.build
++++ b/gio/meson.build
+@@ -39,5 +39,5 @@
+ network_args = [ ]
+-if host_system != 'windows'
++if host_system not in ['windows', 'emscripten']
+   # res_query()
+   res_query_test = '''#include <resolv.h>
+                       int main (int argc, char ** argv) {
+diff --git a/gio/gthreadedresolver.c b/gio/gthreadedresolver.c
+--- a/gio/gthreadedresolver.c
++++ b/gio/gthreadedresolver.c
+@@ -31,6 +31,21 @@
+ #include "gthreadedresolver.h"
+ #include "gthreadedresolver-private.h"
+ #include "gnetworkingprivate.h"
+ 
++#if defined(__EMSCRIPTEN__)
++#include <netdb.h>
++#include <resolv.h>
++int res_query(const char *name, int class, int type, unsigned char *answer, int answer_len)
++{
++  (void) name;
++  (void) class;
++  (void) type;
++  (void) answer;
++  (void) answer_len;
++  h_errno = NO_RECOVERY;
++  return -1;
++}
++#endif
++
+ #include "gcancellable.h"
+ #include "ginetaddress.h"
+diff --git a/glib/deprecated/gcompletion.c b/glib/deprecated/gcompletion.c
+--- a/glib/deprecated/gcompletion.c
++++ b/glib/deprecated/gcompletion.c
+@@ -42,4 +42,10 @@
+ #include <glib/gunicode.h>
+ 
+ #include <string.h>
++
++static gint
++g_completion_strncmp (const gchar *s1, const gchar *s2, gsize n)
++{
++  return strncmp (s1, s2, n);
++}
+ 
+@@ -136,5 +143,5 @@ g_completion_new (GCompletionFunc func)
+   gcomp->prefix = NULL;
+   gcomp->func = func;
+-  gcomp->strncmp_func = strncmp;
++  gcomp->strncmp_func = g_completion_strncmp;
+ 
+   return gcomp;
+diff --git a/glib/gconvert.c b/glib/gconvert.c
+--- a/glib/gconvert.c
++++ b/glib/gconvert.c
+@@ -187,7 +187,7 @@
+ {
+   iconv_t cd = (iconv_t)converter;
+ 
+-  return iconv (cd, inbuf, inbytes_left, outbuf, outbytes_left);
++  return iconv (cd, inbuf, (size_t *) inbytes_left, outbuf, (size_t *) outbytes_left);
+ }
+ 
+ /**
+diff --git a/glib/gmem.c b/glib/gmem.c
+--- a/glib/gmem.c
++++ b/glib/gmem.c
+@@ -62,3 +62,21 @@
+ #include "glib_trace.h"
+ 
++static gpointer
++glib_malloc (gsize n_bytes)
++{
++  return malloc ((size_t) n_bytes);
++}
++
++static gpointer
++glib_realloc (gpointer mem, gsize n_bytes)
++{
++  return realloc (mem, (size_t) n_bytes);
++}
++
++static gpointer
++glib_calloc (gsize n_blocks, gsize n_bytes)
++{
++  return calloc ((size_t) n_blocks, (size_t) n_bytes);
++}
++
+ /* notes on macros:
+@@ -71,8 +89,8 @@
+ static GMemVTable glib_mem_vtable = {
+-  malloc,
+-  realloc,
++  glib_malloc,
++  glib_realloc,
+   free,
+-  calloc,
+-  malloc,
+-  realloc,
++  glib_calloc,
++  glib_malloc,
++  glib_realloc,
+ };
+diff --git a/meson.build b/meson.build
+--- a/meson.build
++++ b/meson.build
+@@ -1826,4 +1826,8 @@
+   endforeach
+ endif
+ 
++if host_system == 'emscripten'
++  g_sizet_compatibility += { 'int': false, 'long': true }
++endif
++
+ if g_sizet_compatibility['short']
+@@ -2168,2 +2172,2 @@
+-  if cc.has_header_symbol('pthread.h', 'pthread_getname_np', prefix : pthread_prefix)
++  if host_system != 'emscripten' and cc.has_header_symbol('pthread.h', 'pthread_getname_np', prefix : pthread_prefix)
+     glib_conf.set('HAVE_PTHREAD_GETNAME_NP', 1)
+diff --git a/glib/glib-unix.c b/glib/glib-unix.c
+--- a/glib/glib-unix.c
++++ b/glib/glib-unix.c
+@@ -996,6 +996,10 @@ g_unix_fd_query_path (gint         fd,
+   g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_NOSYS,
+                "g_unix_fd_query_path() not supported on HURD");
+   return NULL;
++#elif defined (__EMSCRIPTEN__)
++  g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_NOSYS,
++               "g_unix_fd_query_path() not supported on Emscripten");
++  return NULL;
+ #else
+   #error "g_unix_fd_query_path() not supported on this platform"
+ #endif

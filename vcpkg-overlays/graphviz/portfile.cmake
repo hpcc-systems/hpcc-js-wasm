@@ -5,7 +5,9 @@ vcpkg_from_gitlab(
   REF "${VERSION}"
   SHA512 de46211c174359f1ccf94ad6b6e20fdc37ea76e52a5246921ed3c2fd08ada17e7c12186081b618a16c3dc8dac868e6d18dd4080bb4c7d7dfae6fb5aea8862666
   HEAD_REF main
-  PATCHES host-text-measurement.patch
+  PATCHES
+    host-text-measurement.patch
+    install-rbtree.patch
 )
 
 # Fix GVPLUGIN_CURRENT and GVPLUGIN_REVISION undefined variables in 14.0.1
