@@ -228,6 +228,20 @@ digraph {
         expect(svg).to.be.not.empty;
     });
 
+    it("renders a 100-node graph with rankdir and nslimit (GH-445)", async function () {
+        const graphviz = await Graphviz.load();
+        const n = 100;
+        let largeDot = "digraph { rankdir=LR; nslimit=1;";
+        for (let i = 0; i < n; i++) {
+            largeDot += `${i}->${(i * 7 + 1) % n}[label=0];${i}->${(i * 3 + 2) % n}[label=1];`;
+        }
+        largeDot += "}";
+
+        const result = graphviz.dot(largeDot, "json");
+        expect(result).to.be.a("string");
+        expect(result).to.not.be.empty;
+    });
+
     it("memory access out of bounds", async function () {
 
         for (let i = 0; i < 20; ++i) {

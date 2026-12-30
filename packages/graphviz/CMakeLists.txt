@@ -20,6 +20,7 @@ set(EM_LINK_FLAGS
     ${EM_LINK_FLAGS}
     "-sEXPORT_NAME='${CMAKE_PROJECT_NAME}'"
     "-sFILESYSTEM=1"
+    "-sSTACK_SIZE=1MB"
 
     "-fwasm-exceptions"
     "-sEXCEPTION_STACK_TRACES=1"
