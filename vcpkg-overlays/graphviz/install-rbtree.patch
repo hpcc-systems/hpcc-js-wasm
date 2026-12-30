@@ -1,0 +1,15 @@
+diff --git a/lib/rbtree/CMakeLists.txt b/lib/rbtree/CMakeLists.txt
+--- a/lib/rbtree/CMakeLists.txt
++++ b/lib/rbtree/CMakeLists.txt
+@@ -1,7 +1,11 @@
+ add_library(rbtree STATIC
+   red_black_tree.c
+ )
+ 
+ include_directories(rbtree PRIVATE
+   ..
+ )
++
++install(TARGETS rbtree
++  ARCHIVE DESTINATION ${LIBRARY_INSTALL_DIR}
++)

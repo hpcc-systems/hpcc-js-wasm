@@ -8,6 +8,11 @@ message("Graphviz libraries: ${graphviz_LIBRARIES}")
 message("Graphviz include directories: ${Graphviz_INCLUDE_DIRS}")
 
 find_package(expat CONFIG REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GTS REQUIRED IMPORTED_TARGET gts)
+get_target_property(GTS_LINK_OPTIONS PkgConfig::GTS INTERFACE_LINK_OPTIONS)
+list(FILTER GTS_LINK_OPTIONS EXCLUDE REGEX "^-sPTHREAD_POOL_SIZE=")
+set_property(TARGET PkgConfig::GTS PROPERTY INTERFACE_LINK_OPTIONS "${GTS_LINK_OPTIONS}")
 
 # See:  https://github.com/emscripten-core/emscripten/blob/main/src/settings.js
 set(EM_CPP_FLAGS 
@@ -21,6 +26,8 @@ set(EM_LINK_FLAGS
     "-sEXPORT_NAME='${CMAKE_PROJECT_NAME}'"
     "-sFILESYSTEM=1"
     "-sSTACK_SIZE=1MB"
+    "-sPTHREAD_POOL_SIZE=0"
+    "-sEMULATE_FUNCTION_POINTER_CASTS=1"
 
     "-fwasm-exceptions"
     "-sEXCEPTION_STACK_TRACES=1"
@@ -34,6 +41,7 @@ set(SRCS
     src-cpp/util.hpp
     src-cpp/util.cpp 
     # src-cpp/stubs.c
+    src-cpp/emscripten-posix-stubs.c
 )
 
 include_directories(
@@ -76,6 +84,7 @@ add_graphviz_library(cdt)
 add_graphviz_library(cgraph)
 add_graphviz_library(dotgen)
 add_graphviz_library(neatogen)
+add_graphviz_library(rbtree)
 add_graphviz_library(fdpgen)
 add_graphviz_library(sfdpgen)
 add_graphviz_library(twopigen)
@@ -92,6 +101,7 @@ add_graphviz_library(vpsc)
 
 target_link_libraries(graphvizlib PRIVATE
     ${EXPAT_LIBRARIES}
+    PkgConfig::GTS
 )
 
 # Copy generated files to source directories
