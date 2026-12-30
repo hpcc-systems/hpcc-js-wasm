@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.32.3](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-v1.32.2...wasm-graphviz-v1.32.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* bump graphviz call stack size ([dc9a224](https://github.com/hpcc-systems/hpcc-js-wasm/commit/dc9a2241acc4630ba6b113ded0baadbdad277809))
+
 ## [1.32.2](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-graphviz-v1.32.1...wasm-graphviz-v1.32.2) (2026-12-18)
 
 

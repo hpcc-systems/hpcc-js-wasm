@@ -8,6 +8,13 @@ _This changelog is now a summary of all changes across all packages in the mono 
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.23.5](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-root-v4.23.4...wasm-root-v4.23.5) (2026-12-30)
+
+
+### Bug Fixes
+
+* bump graphviz call stack size ([dc9a224](https://github.com/hpcc-systems/hpcc-js-wasm/commit/dc9a2241acc4630ba6b113ded0baadbdad277809))
+
 ## [4.23.4](https://github.com/hpcc-systems/hpcc-js-wasm/compare/wasm-root-v4.23.3...wasm-root-v4.23.4) (2026-12-18)
 
 

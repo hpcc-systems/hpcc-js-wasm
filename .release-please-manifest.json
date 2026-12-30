@@ -1,13 +1,13 @@
 {
-    ".": "4.23.4",
+    ".": "4.23.5",
     "packages/base91": "1.19.2",
     "packages/duckdb": "1.23.2",
     "packages/expat": "1.19.2",
-    "packages/graphviz": "1.32.2",
-    "packages/graphviz-cli": "1.12.3",
+    "packages/graphviz": "1.32.3",
+    "packages/graphviz-cli": "1.12.4",
     "packages/llama": "1.9.3",
     "packages/llama-cli": "1.5.3",
     "packages/nam-core": "1.5.3",
     "packages/zstd": "1.19.2",
-    "packages/wasm": "2.38.3"
+    "packages/wasm": "2.38.4"
 }
